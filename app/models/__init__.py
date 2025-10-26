@@ -56,7 +56,7 @@ class Driver(Base):
 
     # Relationships
     user = relationship("User", foreign_keys=[user_id])
-    rides = relationship("Ride", back_populates="driver")
+    rides = relationship("Ride", back_populates="driver", foreign_keys="[Ride.driver_id]")
 
 class Ride(Base):
     __tablename__ = "rides"
@@ -81,7 +81,7 @@ class Ride(Base):
 
     # Relationships
     rider = relationship("User", foreign_keys=[rider_id])
-    driver = relationship("Driver", back_populates="rides")
+    driver = relationship("Driver", back_populates="rides", foreign_keys=[driver_id])
     payments = relationship("Payment", back_populates="ride")
 
     __table_args__ = (
